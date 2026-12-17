@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public static class Tuning
 {
     /// <summary>Top speed in world units per second.</summary>
@@ -17,4 +19,10 @@ public static class Tuning
 
     /// <summary>Minimum steering factor at a standstill (0..1) so the kart stays drivable at low speed.</summary>
     public const float MinTurnSpeedFactor = 0.3f;
+
+    /// <summary>Countdown timer in seconds before the player loses.</summary>
+    public const float TimeLimit = 60f;
+
+    /// <summary>Kart start / restart position.</summary>
+    public static readonly Vector2 StartPosition = new Vector2(0f, 0f);
 }

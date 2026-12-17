@@ -99,4 +99,29 @@ public class KartController : MonoBehaviour
         float turn = horizontal * Tuning.TurnSpeed * Time.fixedDeltaTime * turnFactor;
         _rb2d.MoveRotation(_rb2d.rotation + turn);
     }
+
+    /// <summary>Teleports the kart back to the start and stops it.
+    /// Called by GameManager on restart; does not change normal driving.</summary>
+    public void ResetToStart()
+    {
+        transform.position = Tuning.StartPosition;
+        _rb2d.linearVelocity = Vector2.zero;
+        _rb2d.angularVelocity = 0f;
+        _rb2d.rotation = 0f;
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Barrier"))
+        {
+            HandleBarrierHit();
+        }
+    }
+
+    /// <summary>Triggers the lose state when the kart hits a barrier.
+    /// Public so tests can invoke it without a real Collision2D.</summary>
+    public void HandleBarrierHit()
+    {
+        GameManager.Instance?.Lose();
+    }
 }
