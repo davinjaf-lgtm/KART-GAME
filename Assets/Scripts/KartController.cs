@@ -106,8 +106,12 @@ public class KartController : MonoBehaviour
     {
         transform.position = Tuning.StartPosition;
         transform.rotation = Quaternion.Euler(Tuning.StartRotation);
-        _rb2d.linearVelocity = Vector2.zero;
-        _rb2d.angularVelocity = 0f;
+        var rb = GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+        }
     }
 
     void OnCollisionEnter2D(Collision2D collision)

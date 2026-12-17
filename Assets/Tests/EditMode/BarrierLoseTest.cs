@@ -8,6 +8,7 @@ public class BarrierLoseTest
     {
         var gmGo = new GameObject("GameManager");
         var gm = gmGo.AddComponent<GameManager>();
+        GameManager.Instance = gm;
 
         var kartGo = new GameObject("Kart");
         kartGo.AddComponent<Rigidbody2D>();
